@@ -8,3 +8,13 @@ cckiss/git
 apps/FastNoise.o
 log_nvprosample.txt
 shared_sources
+windows64/myricube-data/myricraft
+windows64/myricube-data/epic_mountain
+windows64/myricube-data/demo_3
+windows64/myricube-data/blue
+windows64/myricube-data/RandomWalk*
+*.pickle
+mine/
+log.txt
+__pycache__/
+
