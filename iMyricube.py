@@ -53,24 +53,26 @@ def zholes(x0, y0, z0, x1, y1, z1, voxel32_0, voxel32_1):
     return lib.myricube_zholes(
         int(x0), int(y0), int(z0), int(x1), int(y1), int(z1), int(voxel32_0), int(voxel32_1))
 
-# Launch myricube to view the current world.
-os.environ["myricube_app"] = "ViewWorld"
-os.environ["myricube_world"] = world_filename
-if os.name == "nt":
-    if os.environ.get("myricube_api", "vk") == "vk":
-        myricube_bin = os.path.join(file_dir, "./windows64/myricube.exe")
-    else:
-        myricube_bin = os.path.join(file_dir, "./windows64/myricube-gl.exe")
-else:
-    myricube_bin = os.path.join(file_dir, "./myricube")
-proc = subprocess.Popen([myricube_bin])
-
 # Launch demo if myricube_py_demo environment variable is set to nonzero value.
 do_demo = False
 try:
     do_demo = int(os.environ["myricube_py_demo"])
 except KeyError:
     pass
+
+# Launch myricube to view the current world.
+if do_demo or __name__ == "__main__":
+    os.environ["myricube_app"] = "ViewWorld"
+    os.environ["myricube_world"] = world_filename
+    if os.name == "nt":
+        if os.environ.get("myricube_api", "vk") == "vk":
+            myricube_bin = os.path.join(file_dir, "./windows64/myricube.exe")
+        else:
+            myricube_bin = os.path.join(file_dir, "./windows64/myricube-gl.exe")
+    else:
+        myricube_bin = os.path.join(file_dir, "./myricube")
+    proc = subprocess.Popen([myricube_bin])
+
 
 # Basically the pipes screensaver.
 if do_demo:
